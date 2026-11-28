@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia del Arte · Cinquecento, Manierismo y Escuela Flamenca</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta Pergamino Crema Cálido y Derivados Vectoriales Planos */
+      --bg-page: #FDFBF7;          /* Tono muy pálido del principal para el fondo */
+      --primary-parchment: #FAF5EB;/* Pergamino crema cálido (#FAF5EB) */
+      --card-mid-light: #EFE6D5;   /* Tonos medios-claros apagados para tarjetas interiores */
+      --highlight-offwhite: #FCF9F2;/* Blanco roto suave para cuadros destacados anidados */
+      --secondary-sage: #DFE4D8;   /* Tono secundario análogo/complementario apagado */
+      --secondary-terracotta: #EBD8CE; /* Tono secundario cálido complementario */
+      --ink-dark: #1E1B18;         /* Tono oscuro intenso */
+      --accent-vivid: #C84B31;     /* Matiz de acento vivo (bermellón renacentista) */
+      --accent-vivid-hover: #A83A23;
+      --border-crisp: #1E1B18;     /* Borde fino y nítido de 1px */
+      --border-subtle: #C9BFA9;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-dark);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Estilo Vectorial Plano: Cero sombras paralelas, bordes nítidos de 1px */
+    .flat-card {
+      background-color: var(--primary-parchment);
+      border: 1px solid var(--border-crisp);
+      box-shadow: none !important;
+    }
+
+    .flat-card-inner {
+      background-color: var(--card-mid-light);
+      border: 1px solid var(--border-crisp);
+    }
+
+    .flat-highlight {
+      background-color: var(--highlight-offwhite);
+      border: 1px solid var(--border-crisp);
+    }
+
+    .flat-secondary-sage {
+      background-color: var(--secondary-sage);
+      border: 1px solid var(--border-crisp);
+    }
+
+    .flat-secondary-terra {
+      background-color: var(--secondary-terracotta);
+      border: 1px solid var(--border-crisp);
+    }
+
+    /* Contenedores modulares con dos esquinas diagonalmente opuestas redondeadas y dos de 90° */
+    .diag-box-a {
+      border-radius: 28px 0px 28px 0px;
+    }
+
+    .diag-box-b {
+      border-radius: 0px 28px 0px 28px;
+    }
+
+    .diag-box-sm-a {
+      border-radius: 18px 0px 18px 0px;
+    }
+
+    .diag-box-sm-b {
+      border-radius: 0px 18px 0px 18px;
+    }
+
+    /* Microetiquetas en mayúsculas con espaciado amplio */
+    .micro-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      line-height: 1.2;
+    }
+
+    /* Pestañas y botones en forma de píldora o cápsula */
+    .pill-btn {
+      border-radius: 9999px;
+      border: 1px solid var(--border-crisp);
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    }
+
+    .pill-btn-active {
+      background-color: var(--ink-dark);
+      color: var(--primary-parchment);
+    }
+
+    .pill-btn-inactive {
+      background-color: var(--highlight-offwhite);
+      color: var(--ink-dark);
+    }
+
+    .pill-btn-inactive:hover {
+      background-color: var(--card-mid-light);
+    }
+
+    .pill-accent {
+      background-color: var(--accent-vivid);
+      color: #FFFFFF;
+      border: 1px solid var(--border-crisp);
+      border-radius: 9999px;
+    }
+
+    .pill-accent:hover {
+      background-color: var(--accent-vivid-hover);
+    }
+
+    /* Tarjetas giratorias (Flip Cards) 3D vectoriales planas */
+    .flip-perspective {
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front,
+    .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Control deslizante personalizado plano */
+    input[type="range"].flat-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--card-mid-light);
+      border: 1px solid var(--border-crisp);
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"].flat-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--accent-vivid);
+      border: 1px solid var(--border-crisp);
+      cursor: pointer;
+    }
+
+    input[type="range"].flat-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: var(--accent-vivid);
+      border: 1px solid var(--border-crisp);
+      cursor: pointer;
+    }
+
+    /* Barra de progreso vectorial */
+    .progress-track {
+      background-color: var(--highlight-offwhite);
+      border: 1px solid var(--border-crisp);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background-color: var(--accent-vivid);
+      height: 100%;
+      transition: width 0.35s ease;
+    }
+
+    /* Carrusel horizontal de evaluación */
+    .quiz-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .quiz-slide {
+      min-width: 100%;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#C84B31] selection:text-white">
+
+  <!-- Barra de navegación superior fija con indicador de lectura -->
+  <header class="sticky top-0 z-40 bg-[#FAF5EB] border-b border-[#1E1B18]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <!-- Emblema vectorial SVG plano -->
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M1 12C1 5.92487 5.92487 1 12 1H35V24C35 30.0751 30.0751 35 24 35H1V12Z" fill="#C84B31" stroke="#1E1B18" stroke-width="1.2"/>
+          <polygon points="18,7 28,27 8,27" fill="#FAF5EB" stroke="#1E1B18" stroke-width="1.2"/>
+          <circle cx="18" cy="20" r="3" fill="#1E1B18"/>
+        </svg>
+        <div>
+          <span class="micro-label block text-[#C84B31]">Historia del Arte · Nivel Universitario</span>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-[#1E1B18]">Renacimiento Pleno, Manierismo y Flandes</h1>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-2">
+        <a href="#sec-cinquecento" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><polygon points="8,2 14,14 2,14" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.3"/></svg>
+          1. Cinquecento
+        </a>
+        <a href="#sec-maestros" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6" cy="8" r="4" fill="#C84B31" stroke="#1E1B18" stroke-width="1.2"/><circle cx="10" cy="8" r="4" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.2"/></svg>
+          2. Tríada & Venecia
+        </a>
+        <a href="#sec-manierismo" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 14 C3 9, 13 7, 11 2" stroke="#C84B31" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="8" cy="8" r="2" fill="#1E1B18"/></svg>
+          3. Manierismo
+        </a>
+        <a href="#sec-flamenca" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="#EBD8CE" stroke="#1E1B18" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.1"/></svg>
+          4. Escuela Flamenca
+        </a>
+        <a href="#sec-evaluacion" class="pill-accent px-4 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5 L6.5 12 L13 4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          5. Autoevaluación
+        </a>
+      </nav>
+
+      <!-- Barra de progreso de lectura global -->
+      <div class="flex items-center gap-2.5">
+        <span class="micro-label text-[10px]" id="read-percent-label">Lectura 0%</span>
+        <div class="progress-track w-24 sm:w-28 h-2.5">
+          <div id="read-progress-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO ACADÉMICO -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-6">
+    <div class="flat-card diag-box-a p-6 sm:p-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#DFE4D8] border border-[#1E1B18]">
+            <span class="w-2 h-2 rounded-full bg-[#C84B31]"></span>
+            <span class="micro-label">Compendio Sistematizado · Siglos XV – XVI</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.12] text-[#1E1B18]">
+            Del Clasicismo del Cinquecento a la Revolución Óptica Flamenca
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed text-[#3A352F] max-w-3xl">
+            Análisis historiográfico, técnico e iconográfico de las grandes escuelas pictóricas europeas: el equilibrio piramidal de Roma y Florencia, el cromatismo atmosférico de Venecia, la ruptura anticlásica del Manierismo tras 1527 y el empirismo luminoso de los Primitivos Flamencos.
+          </p>
+          <div class="flex flex-wrap gap-2.5 pt-2">
+            <span class="px-3 py-1 text-xs font-semibold bg-[#FCF9F2] border border-[#1E1B18] rounded-full">Disegno vs. Colorito</span>
+            <span class="px-3 py-1 text-xs font-semibold bg-[#FCF9F2] border border-[#1E1B18] rounded-full">Sfumato y Terribilità</span>
+            <span class="px-3 py-1 text-xs font-semibold bg-[#FCF9F2] border border-[#1E1B18] rounded-full">Línea Serpentinata</span>
+            <span class="px-3 py-1 text-xs font-semibold bg-[#FCF9F2] border border-[#1E1B18] rounded-full">Veladuras al Óleo</span>
+          </div>
+        </div>
+
+        <!-- Panel resumen rápido anidado -->
+        <div class="lg:col-span-4 flat-highlight diag-box-b p-5 space-y-3">
+          <span class="micro-label text-[#C84B31] block">Síntesis Cronológica en 30s</span>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="p-2.5 bg-[#EFE6D5] border border-[#1E1B18] diag-box-sm-a">
+              <strong class="block font-bold">c. 1420 – 1569 · Flandes</strong>
+              <span>Primitivos Flamencos (Van Eyck, Van der Weyden, El Bosco) hasta Bruegel el Viejo.</span>
+            </div>
+            <div class="p-2.5 bg-[#DFE4D8] border border-[#1E1B18] diag-box-sm-b">
+              <strong class="block font-bold">c. 1500 – 1520 · Pleno Renacimiento</strong>
+              <span>Roma papal: Leonardo, Miguel Ángel y Rafael alcanzan la armonía clásica.</span>
+            </div>
+            <div class="p-2.5 bg-[#EBD8CE] border border-[#1E1B18] diag-box-sm-a">
+              <strong class="block font-bold">c. 1520 – 1600 · Manierismo y Venecia</strong>
+              <span>Crisis tras el Saco de Roma (1527), artificio formal y auge cromático veneciano.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pb-16">
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 1: QUÉ ES EL CINQUECENTO Y CARACTERÍSTICAS                    -->
+    <!-- ===================================================================== -->
+    <section id="sec-cinquecento" class="flat-card diag-box-b p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E1B18] pb-4">
+        <div>
+          <span class="micro-label text-[#C84B31] block mb-1">Módulo 01 · Italia Siglo XVI</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">El Cinquecento: Plenitud del Clasicismo</h3>
+        </div>
+        <p class="text-xs sm:text-sm max-w-md text-[#3A352F]">
+          El centro artístico se desplaza de Florencia (tras la caída de los Médici y Savonarola) hacia la Roma de los papas mecenas (Julio II, León X).
+        </p>
+      </div>
+
+      <!-- Contexto y distinción fundamental -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 flat-card-inner diag-box-sm-a p-5 space-y-3">
+          <span class="micro-label block">Fundamentos Históricos y Estéticos</span>
+          <p class="text-sm leading-relaxed">
+            El <strong>Cinquecento</strong> (los «quinientos», s. XVI) representa la fase madura del Renacimiento. No abarca estilísticamente todo el siglo de manera uniforme: su primer cuarto (<strong>c. 1500–1520</strong>) constituye el <strong>Alto Renacimiento o Clasicismo</strong>, donde el humanismo neoplatónico, la proporción matemática y la dignidad del artista como genio intelectual —superando el estatus artesanal medieval— alcanzan su cénit.
+          </p>
+          <p class="text-sm leading-relaxed">
+            Se abandona lo anecdótico y decorativo propio del <em>Quattrocento</em> para buscar la <strong>simplificación, claridad y grandiosidad</strong>. La pintura se consolida como arte liberal y los grandes programas iconográficos exaltan tanto el poder del Pontificado como los ideales filosóficos de la Antigüedad clásica.
+          </p>
+        </div>
+
+        <!-- Alerta de examen / No lo confundas -->
+        <div class="flat-secondary-terra diag-box-sm-b p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <span class="micro-label text-[#C84B31] block mb-1">Distinción Historiográfica Clave</span>
+            <h4 class="font-bold text-base mb-2">Cinquecento ≠ Manierismo</h4>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Mientras el Pleno Renacimiento (1500–1520) persigue la <strong>serenidad, simetría y equilibrio</strong> (<em>La escuela de Atenas</em>, <em>La Gioconda</em>), a partir de c. 1520 y especialmente tras el <strong>Saco de Roma (1527)</strong> irrumpe el Manierismo, caracterizado por la tensión, el artificio y el desequilibrio.
+            </p>
+          </div>
+          <div class="flat-highlight p-3 text-xs border border-[#1E1B18] rounded-xl">
+            <strong>Dato técnico:</strong> <em>La Última Cena</em> de Leonardo (1495–1498) no es un fresco tradicional, sino pintura mural al temple y óleo <em>al seco</em>, causa de su temprano deterioro.
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 1A: Pestañas de los 6 Pilares Técnicos de la Pintura del Cinquecento -->
+      <div class="flat-highlight diag-box-a p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="micro-label text-[#C84B31]">Explorador Interactivo 1.1</span>
+            <h4 class="text-lg font-extrabold">Las 6 Innovaciones Pictóricas del Cinquecento</h4>
+          </div>
+          <span class="text-xs font-medium text-[#4A443C]">Selecciona cada pilar para desplegar su análisis</span>
+        </div>
+
+        <div id="cinquecento-tabs" class="flex flex-wrap gap-2" role="tablist">
+          <!-- Generado por JS -->
+        </div>
+
+        <div id="cinquecento-tab-panel" class="flat-card-inner diag-box-sm-b p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <div class="md:col-span-8 space-y-2">
+            <span id="c-tab-tag" class="micro-label text-[#C84B31]"></span>
+            <h5 id="c-tab-title" class="text-xl font-extrabold"></h5>
+            <p id="c-tab-desc" class="text-sm leading-relaxed"></p>
+            <div class="pt-2">
+              <span class="inline-block px-3 py-1 text-xs font-semibold bg-[#FCF9F2] border border-[#1E1B18] rounded-full" id="c-tab-example"></span>
+            </div>
+          </div>
+          <div class="md:col-span-4 flex justify-center">
+            <!-- Esquema vectorial SVG dinámico -->
+            <div id="c-tab-diagram" class="w-full max-w-[220px] aspect-square bg-[#FCF9F2] border border-[#1E1B18] diag-box-sm-a flex items-center justify-center p-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 1B: Control deslizante de evolución Quattrocento -> Cinquecento -> Manierismo -->
+      <div class="flat-secondary-sage diag-box-b p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="micro-label text-[#1E1B18]">Simulador Morfológico 1.2 · Deslizador Cronológico</span>
+            <h4 class="text-lg font-extrabold">Transformación de la Composición y la Luz (1480 – 1550)</h4>
+          </div>
+          <span id="era-slider-badge" class="px-3.5 py-1 text-xs font-bold bg-[#1E1B18] text-[#FAF5EB] rounded-full">1508 · Pleno Renacimiento</span>
+        </div>
+
+        <div class="space-y-2">
+          <input id="era-slider" type="range" min="0" max="2" step="1" value="1" class="flat-slider" aria-label="Selector de etapa estilística" />
+          <div class="flex justify-between text-[11px] font-bold uppercase tracking-wider px-1">
+            <span>1480 · Quattrocento Tardío</span>
+            <span>1508 · Pleno Cinquecento</span>
+            <span>1540 · Manierismo</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="flat-highlight p-4 diag-box-sm-a">
+            <span class="micro-label text-[#C84B31] block mb-1">Estructura Espacial</span>
+            <p id="era-space" class="text-xs sm:text-sm font-medium"></p>
+          </div>
+          <div class="flat-highlight p-4 diag-box-sm-b">
+            <span class="micro-label text-[#C84B31] block mb-1">Tratamiento de Luz y Contorno</span>
+            <p id="era-light" class="text-xs sm:text-sm font-medium"></p>
+          </div>
+          <div class="flat-highlight p-4 diag-box-sm-a">
+            <span class="micro-label text-[#C84B31] block mb-1">Canon y Actitud Humana</span>
+            <p id="era-body" class="text-xs sm:text-sm font-medium"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 2: LOS GRANDES MAESTROS Y LA ESCUELA VENECIANA                -->
+    <!-- ===================================================================== -->
+    <section id="sec-maestros" class="flat-card diag-box-a p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E1B18] pb-4">
+        <div>
+          <span class="micro-label text-[#C84B31] block mb-1">Módulo 02 · Focos Pictóricos Italianos</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">La Tríada Clásica y la Escuela Veneciana</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="micro-label">Polaridad Estética:</span>
+          <span class="px-3 py-1 text-xs font-bold bg-[#EFE6D5] border border-[#1E1B18] rounded-full">Roma/Florencia (Disegno)</span>
+          <span class="px-3 py-1 text-xs font-bold bg-[#EBD8CE] border border-[#1E1B18] rounded-full">Venecia (Colorito)</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 2A: Tarjetas Giratorias (Flip Cards) de los 4 Grandes Maestros -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="micro-label text-[#C84B31]">Tarjetas Giratorias 2.1 · Haz clic en cada maestro para revelar su análisis técnico y obras</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Tarjeta 1: Leonardo -->
+          <div class="flip-card flip-perspective h-[340px] cursor-pointer" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="Tarjeta giratoria Leonardo da Vinci">
+            <div class="flip-inner">
+              <div class="flip-front flat-card-inner diag-box-a p-5 flex flex-col justify-between">
+                <div>
+                  <span class="micro-label text-[#C84B31]">1452 – 1519 · Vinci / Milán</span>
+                  <h4 class="text-xl font-extrabold mt-1">Leonardo da Vinci</h4>
+                  <p class="text-xs font-semibold text-[#4A443C] mt-1">El hombre renacentista universal</p>
+                </div>
+                <div class="my-auto flex justify-center">
+                  <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+                    <polygon points="50,12 88,84 12,84" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.5"/>
+                    <circle cx="50" cy="54" r="18" fill="#C84B31" fill-opacity="0.25" stroke="#1E1B18" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  </svg>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[#1E1B18]">
+                  <span class="text-xs font-bold">Sfumato & Pirámide</span>
+                  <span class="px-2.5 py-0.5 text-[11px] font-bold bg-[#1E1B18] text-[#FAF5EB] rounded-full">Girar ↻</span>
+                </div>
+              </div>
+              <div class="flip-back flat-highlight diag-box-b p-5 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-2">
+                  <span class="micro-label text-[#C84B31]">Aportación Técnica</span>
+                  <p class="text-xs leading-relaxed">
+                    Inventa el <strong>sfumato</strong> (difuminado de contornos en penumbra) y la <strong>perspectiva aérea</strong> (fondos azulados neblinosos). Equilibra dibujo y color con psicología enigmática.
+                  </p>
+                  <div class="p-2 bg-[#EFE6D5] border border-[#1E1B18] rounded-lg text-[11px]">
+                    <strong>Obras clave:</strong> <em>La Virgen de las Rocas</em> (1483), <em>La Última Cena</em> (1495–98), <em>La Gioconda</em> (1503–19), <em>Santa Ana</em>.
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold text-right text-[#C84B31]">Clic para volver ↺</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Miguel Ángel -->
+          <div class="flip-card flip-perspective h-[340px] cursor-pointer" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="Tarjeta giratoria Miguel Ángel">
+            <div class="flip-inner">
+              <div class="flip-front flat-secondary-terra diag-box-b p-5 flex flex-col justify-between">
+                <div>
+                  <span class="micro-label text-[#C84B31]">1475 – 1564 · Florencia / Roma</span>
+                  <h4 class="text-xl font-extrabold mt-1">Miguel Ángel Buonarroti</h4>
+                  <p class="text-xs font-semibold text-[#4A443C] mt-1">Pintor escultórico y arquitecto</p>
+                </div>
+                <div class="my-auto flex justify-center">
+                  <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+                    <rect x="20" y="16" width="60" height="68" rx="14" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.5"/>
+                    <path d="M32 72 C35 40, 65 40, 68 26" stroke="#C84B31" stroke-width="3" fill="none"/>
+                    <circle cx="50" cy="48" r="14" stroke="#1E1B18" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[#1E1B18]">
+                  <span class="text-xs font-bold">Terribilità & Anatomía</span>
+                  <span class="px-2.5 py-0.5 text-[11px] font-bold bg-[#1E1B18] text-[#FAF5EB] rounded-full">Girar ↻</span>
+                </div>
+              </div>
+              <div class="flip-back flat-highlight diag-box-a p-5 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-2">
+                  <span class="micro-label text-[#C84B31]">Evolución Estilística</span>
+                  <p class="text-xs leading-relaxed">
+                    Pinta como esculpe: anatomías hercúleas, escorzos audaces y <em>terribilità</em>. En la Sixtina transita del clasicismo de la <strong>Bóveda (1508–12)</strong> al dramatismo manierista del <strong>Juicio Final (1536–41)</strong>.
+                  </p>
+                  <div class="p-2 bg-[#EFE6D5] border border-[#1E1B18] rounded-lg text-[11px]">
+                    <strong>Hitos:</strong> <em>Tondo Doni</em>, <em>Capilla Sixtina</em>; en escultura: <em>Piedad</em>, <em>David</em>, <em>Moisés</em>; arquitectura: cúpula de San Pedro.
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold text-right text-[#C84B31]">Clic para volver ↺</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Rafael -->
+          <div class="flip-card flip-perspective h-[340px] cursor-pointer" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="Tarjeta giratoria Rafael Sanzio">
+            <div class="flip-inner">
+              <div class="flip-front flat-secondary-sage diag-box-a p-5 flex flex-col justify-between">
+                <div>
+                  <span class="micro-label text-[#C84B31]">1483 – 1520 · Urbino / Roma</span>
+                  <h4 class="text-xl font-extrabold mt-1">Rafael Sanzio</h4>
+                  <p class="text-xs font-semibold text-[#4A443C] mt-1">Arquetipo del equilibrio clásico</p>
+                </div>
+                <div class="my-auto flex justify-center">
+                  <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+                    <path d="M18 82 V46 A32 32 0 0 1 82 46 V82 Z" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.5"/>
+                    <line x1="50" y1="14" x2="50" y2="82" stroke="#C84B31" stroke-width="1.5" stroke-dasharray="3 3"/>
+                    <circle cx="50" cy="54" r="8" fill="#C84B31"/>
+                  </svg>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[#1E1B18]">
+                  <span class="text-xs font-bold">Armonía & Gracia</span>
+                  <span class="px-2.5 py-0.5 text-[11px] font-bold bg-[#1E1B18] text-[#FAF5EB] rounded-full">Girar ↻</span>
+                </div>
+              </div>
+              <div class="flip-back flat-highlight diag-box-b p-5 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-2">
+                  <span class="micro-label text-[#C84B31]">Síntesis Formal</span>
+                  <p class="text-xs leading-relaxed">
+                    Influido por Perugino, Leonardo y Miguel Ángel, logra la síntesis perfecta de claridad espacial, simetría y dulzura expresiva. Dirige un vasto taller en el Vaticano.
+                  </p>
+                  <div class="p-2 bg-[#EFE6D5] border border-[#1E1B18] rounded-lg text-[11px]">
+                    <strong>Obras clave:</strong> <em>Estancias Vaticanas</em> (<em>La escuela de Atenas</em>, 1508–11), <em>Madonnas</em> (<em>La Bella Jardinera</em>) y retratos (<em>El cardenal</em>, Prado).
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold text-right text-[#C84B31]">Clic para volver ↺</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta 4: Tiziano -->
+          <div class="flip-card flip-perspective h-[340px] cursor-pointer" onclick="this.classList.toggle('flipped')" role="button" tabindex="0" aria-label="Tarjeta giratoria Tiziano Vecellio">
+            <div class="flip-inner">
+              <div class="flip-front flat-card-inner diag-box-b p-5 flex flex-col justify-between">
+                <div>
+                  <span class="micro-label text-[#C84B31]">c. 1490 – 1576 · Venecia</span>
+                  <h4 class="text-xl font-extrabold mt-1">Tiziano Vecellio</h4>
+                  <p class="text-xs font-semibold text-[#4A443C] mt-1">Cumbre de la Escuela Veneciana</p>
+                </div>
+                <div class="my-auto flex justify-center">
+                  <svg width="90" height="90" viewBox="0 0 100 100" fill="none">
+                    <circle cx="42" cy="46" r="24" fill="#C84B31" fill-opacity="0.7" stroke="#1E1B18" stroke-width="1.5"/>
+                    <circle cx="60" cy="56" r="20" fill="#DFE4D8" fill-opacity="0.85" stroke="#1E1B18" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-[#1E1B18]">
+                  <span class="text-xs font-bold">Colorito & Mancha</span>
+                  <span class="px-2.5 py-0.5 text-[11px] font-bold bg-[#1E1B18] text-[#FAF5EB] rounded-full">Girar ↻</span>
+                </div>
+              </div>
+              <div class="flip-back flat-highlight diag-box-a p-5 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-2">
+                  <span class="micro-label text-[#C84B31]">Primacía del Color</span>
+                  <p class="text-xs leading-relaxed">
+                    El color construye el volumen sin necesidad de contorno dibujado. Su pincelada evoluciona hacia la mancha suelta y vibrante. Pintor predilecto de Carlos V y Felipe II.
+                  </p>
+                  <div class="p-2 bg-[#EFE6D5] border border-[#1E1B18] rounded-lg text-[11px]">
+                    <strong>Obras clave:</strong> <em>La Asunción</em>, <em>Venus de Urbino</em> (1538), <em>Carlos V en Mühlberg</em> (1548) y las <em>poesie</em> mitológicas (<em>Dánae</em>).
+                  </div>
+                </div>
+                <span class="text-[11px] font-bold text-right text-[#C84B31]">Clic para volver ↺</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 2B: Comparador Interactivo Florencia-Roma vs. Venecia + Maestros Venecianos -->
+      <div class="flat-highlight diag-box-b p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="micro-label text-[#C84B31]">Laboratorio Comparativo 2.2</span>
+            <h4 class="text-lg font-extrabold">Contraste de Escuelas y Maestros de Venecia</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="setSchoolView('comparativa')" id="btn-school-comp" class="pill-btn pill-btn-active px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="12" fill="#EFE6D5" stroke="currentColor" stroke-width="1.2"/><rect x="9" y="2" width="5" height="12" fill="#C84B31" stroke="currentColor" stroke-width="1.2"/></svg>
+              Tabla Roma vs. Venecia
+            </button>
+            <button type="button" onclick="setSchoolView('venecianos')" id="btn-school-ven" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="6" cy="6" r="3.5" fill="#C84B31" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" fill="#DFE4D8" stroke="currentColor" stroke-width="1.2"/></svg>
+              4 Maestros Venecianos
+            </button>
+            <button type="button" onclick="setSchoolView('sixtina')" id="btn-school-six" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 13 V7 A6 6 0 0 1 14 7 V13 Z" fill="#EBD8CE" stroke="currentColor" stroke-width="1.2"/></svg>
+              Caso: Capilla Sixtina
+            </button>
+          </div>
+        </div>
+
+        <!-- Vista 1: Tabla Comparativa -->
+        <div id="view-comparativa" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse border border-[#1E1B18] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#1E1B18] text-[#FAF5EB]">
+                <th class="p-3 border border-[#1E1B18] font-bold">Criterio Formal</th>
+                <th class="p-3 border border-[#1E1B18] font-bold">Escuela Florentino-Romana</th>
+                <th class="p-3 border border-[#1E1B18] font-bold">Escuela Veneciana</th>
+              </tr>
+            </thead>
+            <tbody class="bg-[#FCF9F2]">
+              <tr>
+                <td class="p-3 border border-[#1E1B18] font-bold bg-[#EFE6D5]">Principio Rector</td>
+                <td class="p-3 border border-[#1E1B18]">Primacía del <strong>dibujo (<em>disegno</em>)</strong> y la estructura racional.</td>
+                <td class="p-3 border border-[#1E1B18]">Primacía del <strong>color (<em>colorito</em>)</strong> y la luz atmosférica.</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-[#1E1B18] font-bold bg-[#EFE6D5]">Contorno y Pincelada</td>
+                <td class="p-3 border border-[#1E1B18]">Contornos nítidos y definidos; modelado escultórico.</td>
+                <td class="p-3 border border-[#1E1B18]">Formas fundidas con la luz; pincelada suelta y visible.</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-[#1E1B18] font-bold bg-[#EFE6D5]">Soporte y Técnica</td>
+                <td class="p-3 border border-[#1E1B18]">Fresco monumental y pintura sobre tabla.</td>
+                <td class="p-3 border border-[#1E1B18]"><strong>Óleo sobre lienzo</strong> (adaptado a la humedad lagunar).</td>
+              </tr>
+              <tr>
+                <td class="p-3 border border-[#1E1B18] font-bold bg-[#EFE6D5]">Temática y Tono</td>
+                <td class="p-3 border border-[#1E1B18]">Religiosa, humanista y filosófica; belleza ideal heroica.</td>
+                <td class="p-3 border border-[#1E1B18]">Paisaje poético, mitología sensual, lujo palaciego y retrato de aparato.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Vista 2: Los 4 Maestros Venecianos -->
+        <div id="view-venecianos" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="flat-card-inner p-4 diag-box-sm-a space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="micro-label text-[#C84B31]">c. 1477 – 1510</span>
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="6" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><path d="M15 5 L11 13 H15 L12 22" stroke="#C84B31" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h5 class="font-extrabold text-base">Giorgione</h5>
+            <p class="text-xs leading-relaxed">Inaugura el paisaje poético y atmosférico con temas enigmáticos para coleccionistas cultos. Obra: <em>La tempestad</em>.</p>
+          </div>
+          <div class="flat-card-inner p-4 diag-box-sm-b space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="micro-label text-[#C84B31]">c. 1490 – 1576</span>
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="6" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><circle cx="11" cy="12" r="5" fill="#C84B31" stroke="#1E1B18" stroke-width="1.1"/><circle cx="17" cy="16" r="4.5" fill="#EBD8CE" stroke="#1E1B18" stroke-width="1.1"/></svg>
+            </div>
+            <h5 class="font-extrabold text-base">Tiziano</h5>
+            <p class="text-xs leading-relaxed">Tonos cálidos, opulencia cromática y pincelada abierta. Maestría en desnudos (<em>Venus de Urbino</em>) y retratos imperiales.</p>
+          </div>
+          <div class="flat-card-inner p-4 diag-box-sm-a space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="micro-label text-[#C84B31]">1518 – 1594</span>
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="6" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><line x1="5" y1="22" x2="23" y2="6" stroke="#C84B31" stroke-width="1.8"/><line x1="5" y1="15" x2="17" y2="6" stroke="#1E1B18" stroke-width="1.2"/></svg>
+            </div>
+            <h5 class="font-extrabold text-base">Tintoretto</h5>
+            <p class="text-xs leading-relaxed">Puente hacia el Manierismo y Barroco: diagonales violentas, perspectivas forzadas y claroscuro dramático (<em>El lavatorio</em>).</p>
+          </div>
+          <div class="flat-card-inner p-4 diag-box-sm-b space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="micro-label text-[#C84B31]">1528 – 1588</span>
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none"><rect x="2" y="2" width="24" height="24" rx="6" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><path d="M6 21 V12 A8 8 0 0 1 22 12 V21" stroke="#1E1B18" stroke-width="1.5"/><line x1="6" y1="17" x2="22" y2="17" stroke="#C84B31" stroke-width="1.5"/></svg>
+            </div>
+            <h5 class="font-extrabold text-base">Paolo Veronés</h5>
+            <p class="text-xs leading-relaxed">Escenografías teatrales de arquitectura clásica, colores claros y festines fastuosos (<em>Las bodas de Caná</em>, <em>Cena en casa de Leví</em>).</p>
+          </div>
+        </div>
+
+        <!-- Vista 3: Caso de Estudio Capilla Sixtina -->
+        <div id="view-sixtina" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flat-secondary-sage p-4 diag-box-sm-a space-y-2">
+            <span class="micro-label text-[#1E1B18]">1508 – 1512 · Encargo de Julio II</span>
+            <h5 class="font-extrabold text-base">Bóveda de la Capilla Sixtina (Pleno Renacimiento)</h5>
+            <p class="text-xs leading-relaxed">
+              Sustituye el cielo estrellado de Piermatteo d'Amelia. Arquitectura fingida que enmarca 9 escenas del Génesis (<em>La Creación de Adán</em>), profetas, sibilas e <em>ignudi</em>. La restauración de 1980 reveló un Miguel Ángel sorprendentemente colorista (verdes y violetas litúrgicos).
+            </p>
+          </div>
+          <div class="flat-secondary-terra p-4 diag-box-sm-b space-y-2">
+            <span class="micro-label text-[#C84B31]">1536 – 1541 · Encargo de Pablo III</span>
+            <h5 class="font-extrabold text-base">El Juicio Final (Manierismo)</h5>
+            <p class="text-xs leading-relaxed">
+              Muro del altar (destruyendo frescos previos de Perugino). Composición única, abigarrada y sin marcos arquitectónicos, dominada por la <em>terribilità</em>, el pesimismo tras la Reforma y el Saco de Roma, y cuerpos en torsión dramática.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 3: EL MANIERISMO Y ARQUITECTURA DE FIN DE SIGLO               -->
+    <!-- ===================================================================== -->
+    <section id="sec-manierismo" class="flat-card diag-box-b p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E1B18] pb-4">
+        <div>
+          <span class="micro-label text-[#C84B31] block mb-1">Módulo 03 · Crisis del Clasicismo (c. 1520 – 1600)</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">El Manierismo: Artificio, Tensión y Virtuosismo</h3>
+        </div>
+        <span class="px-3.5 py-1 text-xs font-bold bg-[#EBD8CE] border border-[#1E1B18] rounded-full">Hito clave: Saco de Roma (1527)</span>
+      </div>
+
+      <p class="text-sm leading-relaxed">
+        Al alcanzar la perfección clásica en una sola generación, los artistas posteriores optan por pintar <strong><em>a la maniera</em></strong> («al estilo») de Miguel Ángel y Rafael, pero subvirtiendo deliberadamente sus reglas. En un contexto de guerras italianas, Reforma protestante (1517), Saco de Roma (1527) y Concilio de Trento (1545–1563), surge un arte cortesano, intelectual y sofisticado que preludia el Barroco.
+      </p>
+
+      <!-- INTERACTIVO 3A: Botones reveladores de los 4 Rasgos del Manierismo + Análisis de Obra -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 flat-highlight diag-box-a p-5 space-y-4">
+          <span class="micro-label text-[#C84B31] block">Selector de Rasgos 3.1 · Haz clic para inspeccionar cada ruptura formal</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="manierismo-buttons">
+            <button type="button" onclick="selectManierismo(0)" class="m-trait-btn pill-btn pill-btn-active p-3 text-left text-xs font-bold flex items-center gap-2.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="shrink-0"><path d="M9 21 C6 15, 18 11, 14 3" stroke="#C84B31" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <span>01. Canon Alargado & Línea Serpentinata</span>
+            </button>
+            <button type="button" onclick="selectManierismo(1)" class="m-trait-btn pill-btn pill-btn-inactive p-3 text-left text-xs font-bold flex items-center gap-2.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="shrink-0"><rect x="3" y="4" width="10" height="16" fill="#EFE6D5" stroke="currentColor" stroke-width="1.4"/><rect x="16" y="13" width="5" height="7" fill="#C84B31" stroke="currentColor" stroke-width="1.4"/></svg>
+              <span>02. Espacio Irracional y Escalas Ambiguas</span>
+            </button>
+            <button type="button" onclick="selectManierismo(2)" class="m-trait-btn pill-btn pill-btn-inactive p-3 text-left text-xs font-bold flex items-center gap-2.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="shrink-0"><polygon points="12,3 21,19 3,19" fill="#DFE4D8" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="14" r="3" fill="#C84B31"/></svg>
+              <span>03. Cromatismo Ácido y Luz Arbitraria</span>
+            </button>
+            <button type="button" onclick="selectManierismo(3)" class="m-trait-btn pill-btn pill-btn-inactive p-3 text-left text-xs font-bold flex items-center gap-2.5">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="shrink-0"><rect x="5" y="4" width="14" height="16" fill="#EBD8CE" stroke="currentColor" stroke-width="1.4"/><path d="M9 9 H15 M9 14 H13" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>04. Alegorías Crípticas y Arquitectura</span>
+            </button>
+          </div>
+
+          <div id="manierismo-detail" class="flat-card-inner diag-box-sm-b p-4 space-y-2">
+            <!-- Rellenado dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Obra Paradigma: La Virgen del cuello largo -->
+        <div class="lg:col-span-5 flat-secondary-terra diag-box-b p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="micro-label text-[#C84B31]">Obra Paradigma</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 bg-[#FCF9F2] border border-[#1E1B18] rounded-full">Uffizi, Florencia</span>
+            </div>
+            <h4 class="text-xl font-extrabold">La Virgen del cuello largo</h4>
+            <p class="text-xs font-semibold">Parmigianino · 1534–1540 (Óleo sobre tabla, 216,5 × 132,5 cm)</p>
+            <p class="text-xs sm:text-sm leading-relaxed pt-1">
+              Encargada para Santa Maria dei Servi (Parma) e inacabada tras la muerte del pintor. Presenta proporciones irreales (cuello y dedos estilizados), el Niño dormido prefigurando la <em>Pietà</em>, hacinamiento de ángeles a la izquierda y un vacío espacial a la derecha con una columna sin capitel y un diminuto San Jerónimo.
+            </p>
+          </div>
+          <div class="flat-highlight p-3 text-xs border border-[#1E1B18] rounded-xl">
+            <strong>Proyección en España:</strong> El Greco sintetiza en Toledo el color veneciano y las figuras alargadas manieristas (<em>El entierro del señor de Orgaz</em>).
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 3B: Explorador de Arquitectura del Cinquecento y Manierismo -->
+      <div class="flat-card-inner diag-box-a p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="micro-label text-[#C84B31]">Apéndice Arquitectónico 3.2</span>
+            <h4 class="text-lg font-extrabold">Del Rigor de Bramante al Artificio Manierista y Palladio</h4>
+          </div>
+          <span class="text-xs font-semibold">Pulsa cada edificio para revelar su clave tipológica</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <button type="button" onclick="toggleArch('arch-1')" class="flat-highlight p-4 diag-box-sm-a text-left hover:bg-[#FCF9F2] transition flex flex-col justify-between">
+            <div>
+              <div class="w-full h-20 mb-3 bg-[#EFE6D5] border border-[#1E1B18] diag-box-sm-b flex items-center justify-center p-2">
+                <!-- Ilustración vectorial Templete de Bramante -->
+                <svg viewBox="0 0 120 70" class="h-full w-auto">
+                  <path d="M40 26 A20 18 0 0 1 80 26 Z" fill="#C84B31" stroke="#1E1B18" stroke-width="1.3"/>
+                  <rect x="42" y="26" width="36" height="8" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/>
+                  <line x1="46" y1="34" x2="46" y2="56" stroke="#1E1B18" stroke-width="2"/>
+                  <line x1="55" y1="34" x2="55" y2="56" stroke="#1E1B18" stroke-width="2"/>
+                  <line x1="65" y1="34" x2="65" y2="56" stroke="#1E1B18" stroke-width="2"/>
+                  <line x1="74" y1="34" x2="74" y2="56" stroke="#1E1B18" stroke-width="2"/>
+                  <rect x="34" y="56" width="52" height="6" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <span class="micro-label text-[#C84B31]">1502 · Bramante</span>
+              <h5 class="font-extrabold text-sm mt-1">Templete San Pietro in Montorio</h5>
+              <p id="arch-1" class="hidden text-xs mt-2 pt-2 border-t border-[#1E1B18] leading-relaxed">
+                Financiado por los Reyes Católicos. Planta centralizada circular inspirada en los <em>tholoi</em> romanos, orden toscano, balaustrada y cúpula sobre tambor. Arquetipo de armonía clásica.
+              </p>
+            </div>
+            <span class="inline-block mt-2 text-[11px] font-bold underline">Ver ficha +</span>
+          </button>
+
+          <button type="button" onclick="toggleArch('arch-2')" class="flat-highlight p-4 diag-box-sm-b text-left hover:bg-[#FCF9F2] transition flex flex-col justify-between">
+            <div>
+              <div class="w-full h-20 mb-3 bg-[#EBD8CE] border border-[#1E1B18] diag-box-sm-a flex items-center justify-center p-2">
+                <!-- Ilustración vectorial Cúpula de San Pedro -->
+                <svg viewBox="0 0 120 70" class="h-full w-auto">
+                  <rect x="56" y="4" width="8" height="7" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/>
+                  <path d="M36 36 C36 14, 84 14, 84 36 Z" fill="#C84B31" stroke="#1E1B18" stroke-width="1.3"/>
+                  <path d="M48 36 C48 16, 72 16, 72 36" fill="none" stroke="#FCF9F2" stroke-width="1.1"/>
+                  <rect x="36" y="36" width="48" height="16" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/>
+                  <line x1="44" y1="36" x2="44" y2="52" stroke="#1E1B18" stroke-width="1.5"/>
+                  <line x1="60" y1="36" x2="60" y2="52" stroke="#1E1B18" stroke-width="1.5"/>
+                  <line x1="76" y1="36" x2="76" y2="52" stroke="#1E1B18" stroke-width="1.5"/>
+                  <rect x="24" y="52" width="72" height="10" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <span class="micro-label text-[#C84B31]">1506–1590 · Bramante / M. Ángel</span>
+              <h5 class="font-extrabold text-sm mt-1">Basílica de San Pedro (Cúpula)</h5>
+              <p id="arch-2" class="hidden text-xs mt-2 pt-2 border-t border-[#1E1B18] leading-relaxed">
+                Proyecto inicial de cruz griega de Bramante. Miguel Ángel retoma la planta centralizada y diseña la monumental cúpula sobre tambor con columnas pareadas, cerrada por Della Porta (1590).
+              </p>
+            </div>
+            <span class="inline-block mt-2 text-[11px] font-bold underline">Ver ficha +</span>
+          </button>
+
+          <button type="button" onclick="toggleArch('arch-3')" class="flat-highlight p-4 diag-box-sm-a text-left hover:bg-[#FCF9F2] transition flex flex-col justify-between">
+            <div>
+              <div class="w-full h-20 mb-3 bg-[#DFE4D8] border border-[#1E1B18] diag-box-sm-b flex items-center justify-center p-2">
+                <!-- Ilustración vectorial Escalera Biblioteca Laurenciana -->
+                <svg viewBox="0 0 120 70" class="h-full w-auto">
+                  <rect x="26" y="10" width="68" height="52" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/>
+                  <path d="M44 62 C44 42, 76 42, 76 62 Z" fill="#C84B31" stroke="#1E1B18" stroke-width="1.2"/>
+                  <line x1="48" y1="48" x2="72" y2="48" stroke="#FCF9F2" stroke-width="1.2"/>
+                  <line x1="46" y1="54" x2="74" y2="54" stroke="#FCF9F2" stroke-width="1.2"/>
+                  <rect x="32" y="16" width="8" height="26" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.1"/>
+                  <rect x="80" y="16" width="8" height="26" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.1"/>
+                </svg>
+              </div>
+              <span class="micro-label text-[#C84B31]">1524 · Miguel Ángel</span>
+              <h5 class="font-extrabold text-sm mt-1">Biblioteca Laurenciana (Vestíbulo)</h5>
+              <p id="arch-3" class="hidden text-xs mt-2 pt-2 border-t border-[#1E1B18] leading-relaxed">
+                Manierismo arquitectónico puro en Florencia: columnas empotradas en hornacinas (sin función portante aparente), ménsulas invertidas y una escalinata triple que desborda el espacio.
+              </p>
+            </div>
+            <span class="inline-block mt-2 text-[11px] font-bold underline">Ver ficha +</span>
+          </button>
+
+          <button type="button" onclick="toggleArch('arch-4')" class="flat-highlight p-4 diag-box-sm-b text-left hover:bg-[#FCF9F2] transition flex flex-col justify-between">
+            <div>
+              <div class="w-full h-20 mb-3 bg-[#EFE6D5] border border-[#1E1B18] diag-box-sm-a flex items-center justify-center p-2">
+                <!-- Ilustración vectorial Villa Capra (La Rotonda) -->
+                <svg viewBox="0 0 120 70" class="h-full w-auto">
+                  <path d="M44 26 A16 14 0 0 1 76 26 Z" fill="#C84B31" stroke="#1E1B18" stroke-width="1.2"/>
+                  <rect x="26" y="34" width="68" height="26" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/>
+                  <polygon points="44,34 60,22 76,34" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.2"/>
+                  <line x1="48" y1="34" x2="48" y2="60" stroke="#1E1B18" stroke-width="1.4"/>
+                  <line x1="56" y1="34" x2="56" y2="60" stroke="#1E1B18" stroke-width="1.4"/>
+                  <line x1="64" y1="34" x2="64" y2="60" stroke="#1E1B18" stroke-width="1.4"/>
+                  <line x1="72" y1="34" x2="72" y2="60" stroke="#1E1B18" stroke-width="1.4"/>
+                </svg>
+              </div>
+              <span class="micro-label text-[#C84B31]">c. 1566 · Andrea Palladio</span>
+              <h5 class="font-extrabold text-sm mt-1">Villa Capra (La Rotonda)</h5>
+              <p id="arch-4" class="hidden text-xs mt-2 pt-2 border-t border-[#1E1B18] leading-relaxed">
+                Clasicismo riguroso en el Véneto basado en Vitruvio: planta centralizada simétrica con cuatro pórticos hexástilos jónicos con frontón clásico y cúpula central. Modelo del palladianismo.
+              </p>
+            </div>
+            <span class="inline-block mt-2 text-[11px] font-bold underline">Ver ficha +</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 4: LA PINTURA FLAMENCA (PRIMITIVOS Y RENACIMIENTO NÓRDICO)    -->
+    <!-- ===================================================================== -->
+    <section id="sec-flamenca" class="flat-card diag-box-a p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#1E1B18] pb-4">
+        <div>
+          <span class="micro-label text-[#C84B31] block mb-1">Módulo 04 · Renacimiento Nórdico (Siglos XV – XVI)</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">La Escuela Flamenca: Revolución del Óleo y Realismo</h3>
+        </div>
+        <span class="px-3.5 py-1 text-xs font-bold bg-[#DFE4D8] border border-[#1E1B18] rounded-full">Focos: Brujas, Gante, Bruselas y Amberes</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-3 text-sm leading-relaxed">
+          <p>
+            Paralelamente al Quattrocento italiano, en los <strong>Países Bajos borgoñones</strong> florece una escuela impulsada por el auge urbano y una <strong>burguesía mercantil</strong> que demanda obras de formato íntimo para devoción privada y prestigio social.
+          </p>
+          <p>
+            A diferencia de Italia, los <strong>Primitivos Flamencos</strong> no parten de la Antigüedad clásica ni de la perspectiva matemática lineal, sino de la tradición miniaturista del Gótico Internacional y de una <strong>observación empírica microscópica</strong>. Aunque no inventaron el óleo, sistematizaron su uso mediante capas finas y <strong>veladuras translúcidas</strong> sobre preparación blanca, logrando una luminosidad interna comparable a las joyas.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flat-secondary-sage diag-box-sm-b p-5 space-y-2.5">
+          <span class="micro-label text-[#1E1B18]">Géneros Innovadores en Flandes</span>
+          <ul class="text-xs sm:text-sm space-y-2">
+            <li class="p-2 bg-[#FCF9F2] border border-[#1E1B18] rounded-lg">
+              <strong>Retrato Psicológico:</strong> Busto de tres cuartos (no frontal), fondo oscuro neutro, rostro penetrante y manos portando símbolos (adoptado en España: estilo <em>hispano-flamenco</em>).
+            </li>
+            <li class="p-2 bg-[#FCF9F2] border border-[#1E1B18] rounded-lg">
+              <strong>Reivindicación del Paisaje y Cotidianidad:</strong> Ventanas abiertas a paisajes detallados (Van Eyck), paisajes panorámicos (Patinir) y escenas campesinas o proverbios (Bruegel el Viejo).
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 4A: Tabla Interactiva de Maestros y Obras Flamencas con Filtro por Generación -->
+      <div class="flat-highlight diag-box-b p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="micro-label text-[#C84B31]">Catálogo Interactivo 4.1</span>
+            <h4 class="text-lg font-extrabold">Maestros y Obras Clave de la Pintura Flamenca</h4>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="filterFlemish('all')" class="f-filter-btn pill-btn pill-btn-active px-3 py-1 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="3" fill="#EFE6D5" stroke="currentColor" stroke-width="1.3"/></svg>
+              Todos (7)
+            </button>
+            <button type="button" onclick="filterFlemish('xv')" class="f-filter-btn pill-btn pill-btn-inactive px-3 py-1 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" fill="#DFE4D8" stroke="currentColor" stroke-width="1.3"/></svg>
+              Primitivos s. XV
+            </button>
+            <button type="button" onclick="filterFlemish('xvi')" class="f-filter-btn pill-btn pill-btn-inactive px-3 py-1 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,13 2,13" fill="#EBD8CE" stroke="currentColor" stroke-width="1.3"/></svg>
+              Siglo XVI y Transición
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse border border-[#1E1B18] text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#1E1B18] text-[#FAF5EB]">
+                <th class="p-3 border border-[#1E1B18]">Artista (Fechas)</th>
+                <th class="p-3 border border-[#1E1B18]">Etapa</th>
+                <th class="p-3 border border-[#1E1B18]">Obra Paradigmática</th>
+                <th class="p-3 border border-[#1E1B18]">Rasgo Distintivo</th>
+              </tr>
+            </thead>
+            <tbody id="flemish-table-body" class="bg-[#FCF9F2]">
+              <!-- Rellenado por JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- INTERACTIVO 4B: Comparador Técnico Directo: Primitivos Flamencos vs. Renacimiento Italiano -->
+      <div class="flat-card-inner diag-box-a p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="micro-label text-[#C84B31]">Contrastador Binario 4.2</span>
+            <h4 class="text-lg font-extrabold">¿Cómo distinguir en un museo Flandes frente a Italia?</h4>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="toggleMuseumFocus('flandes')" id="btn-mus-flandes" class="pill-btn pill-btn-active px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="4.5" fill="#DFE4D8" stroke="currentColor" stroke-width="1.3"/><line x1="10.5" y1="10.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              Inspección Cercana (Flandes)
+            </button>
+            <button type="button" onclick="toggleMuseumFocus('italia')" id="btn-mus-italia" class="pill-btn pill-btn-inactive px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,14 2,14" fill="#EBD8CE" stroke="currentColor" stroke-width="1.3"/></svg>
+              Distancia Racional (Italia)
+            </button>
+          </div>
+        </div>
+
+        <div id="museum-focus-panel" class="flat-highlight diag-box-sm-b p-5 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+          <!-- Contenido dinámico -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECCIÓN 5: AUTOEVALUACIÓN UNIVERSITARIA HORIZONTAL (5 PREGUNTAS)      -->
+    <!-- ===================================================================== -->
+    <section id="sec-evaluacion" class="flat-card diag-box-b p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1E1B18] pb-4">
+        <div>
+          <span class="micro-label text-[#C84B31] block mb-1">Módulo 05 · Evaluación Diagnóstica</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Seminario de Comprobación Crítica</h3>
+          <p class="text-xs sm:text-sm text-[#3A352F] mt-1">
+            5 cuestiones de nivel universitario. Cada distractor contiene premisas parcialmente válidas: analiza con rigor historiográfico antes de responder.
+          </p>
+        </div>
+
+        <!-- Indicador de puntuación y progreso -->
+        <div class="flex items-center gap-3 flat-highlight px-4 py-3 diag-box-sm-a">
+          <div>
+            <span class="micro-label block text-[#C84B31]">Puntuación</span>
+            <span id="quiz-score-display" class="text-xl font-extrabold">0 / 5</span>
+          </div>
+          <div class="h-8 w-[1px] bg-[#1E1B18]"></div>
+          <div>
+            <span class="micro-label block">Progreso</span>
+            <div class="flex items-center gap-2 mt-1">
+              <div class="progress-track w-24 h-2.5">
+                <div id="quiz-progress-fill" class="progress-fill" style="width: 20%;"></div>
+              </div>
+              <span id="quiz-step-label" class="text-xs font-bold">1/5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenedor de deslizamiento horizontal de preguntas -->
+      <div class="overflow-hidden border border-[#1E1B18] diag-box-a bg-[#FCF9F2]">
+        <div id="quiz-track" class="quiz-track">
+          <!-- Las 5 diapositivas se generan dinámicamente con JS -->
+        </div>
+      </div>
+
+      <!-- Controles inferiores de navegación horizontal -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" id="quiz-prev-btn" onclick="moveQuiz(-1)" class="pill-btn pill-btn-inactive px-5 py-2.5 text-xs sm:text-sm font-bold disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+          ← Pregunta Anterior
+        </button>
+
+        <div id="quiz-dots" class="flex items-center gap-2">
+          <!-- Indicadores circulares -->
+        </div>
+
+        <button type="button" id="quiz-next-btn" onclick="moveQuiz(1)" class="pill-accent px-5 py-2.5 text-xs sm:text-sm font-bold flex items-center gap-2">
+          <span id="quiz-next-text">Siguiente Pregunta</span> →
+        </button>
+      </div>
+
+      <!-- Panel de resultado final (oculto hasta completar o llegar al final) -->
+      <div id="quiz-final-banner" class="hidden flat-secondary-sage diag-box-sm-b p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="micro-label text-[#C84B31]">Evaluación Completada</span>
+          <h4 id="quiz-final-title" class="text-lg font-extrabold"></h4>
+          <p id="quiz-final-msg" class="text-xs sm:text-sm"></p>
+        </div>
+        <button type="button" onclick="resetQuiz()" class="pill-btn pill-btn-active px-5 py-2.5 text-xs font-bold shrink-0">
+          Reiniciar Cuestionario ↺
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="border-t border-[#1E1B18] bg-[#FAF5EB] py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <p class="font-bold">Historia del Arte · Cuaderno Universitario Interactivo</p>
+      <p class="text-[#4A443C]">Cinquecento · Escuela Veneciana · Manierismo · Primitivos Flamencos</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. BARRA DE PROGRESO DE LECTURA GLOBAL
+       ========================================================================== */
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.round((scrollTop / docHeight) * 100)) : 0;
+      document.getElementById('read-progress-bar').style.width = pct + '%';
+      document.getElementById('read-percent-label').textContent = `Lectura ${pct}%`;
+    });
+
+    /* ==========================================================================
+       2. SECCIÓN 1A: PESTAÑAS DE LOS 6 PILARES DEL CINQUECENTO
+       ========================================================================== */
+    const cinquecentoPillars = [
+      {
+        tab: '01. Perspectiva & Espacio',
+        icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="2" x2="8" y2="8" stroke="#C84B31" stroke-width="1.2"/><line x1="14" y1="2" x2="8" y2="8" stroke="#C84B31" stroke-width="1.2"/></svg>`,
+        tag: 'Pilar Espacial · Rigor y Profundidad',
+        title: 'Perfeccionamiento de la Perspectiva Lineal y Aérea',
+        desc: 'Superada la fase experimental del Quattrocento, los maestros del Cinquecento dominan la perspectiva lineal para construir espacios monumentales coherentes, incorporando además la perspectiva aérea o cromática (degradación tonal azulada en la lejanía) y recursos táctiles como adelantar un brazo en primer plano para situar el torso en profundidad.',
+        example: 'Obras modelo: La escuela de Atenas (Rafael) y La Gioconda (Leonardo).',
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect x="10" y="10" width="100" height="100" fill="none" stroke="#1E1B18" stroke-width="1.5"/><line x1="10" y1="10" x2="60" y2="60" stroke="#C84B31" stroke-width="1.2"/><line x1="110" y1="10" x2="60" y2="60" stroke="#C84B31" stroke-width="1.2"/><line x1="10" y1="110" x2="60" y2="60" stroke="#C84B31" stroke-width="1.2"/><line x1="110" y1="110" x2="60" y2="60" stroke="#C84B31" stroke-width="1.2"/><rect x="38" y="38" width="44" height="44" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.5"/><circle cx="60" cy="60" r="4" fill="#C84B31"/></svg>`
+      },
+      {
+        tab: '02. Claroscuro & Sfumato',
+        icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" fill="#EFE6D5" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.5 A5.5 5.5 0 0 1 8 13.5 Z" fill="#C84B31"/></svg>`,
+        tag: 'Pilar Lumínico · Modelado Volumétrico',
+        title: 'Uso Intensivo del Claroscuro y el Sfumato',
+        desc: 'La línea incisiva del siglo XV se difumina mediante gradaciones suaves de luz y sombra. El claroscuro modela los cuerpos con rotundidad tridimensional y dirige la mirada hacia el núcleo dramático o narrativo de la escena, dotando a los rostros de una atmósfera envolvente.',
+        example: 'Obras modelo: La Virgen de las Rocas y Santa Ana (Leonardo da Vinci).',
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="42" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.5"/><path d="M60 18 A42 42 0 0 1 60 102 A24 42 0 0 1 60 18 Z" fill="#1E1B18"/><circle cx="44" cy="48" r="10" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1"/></svg>`
+      },
+      {
+        tab: '03. Anatomía Idealizada',
+        icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="4" r="2" fill="#C84B31"/><line x1="8" y1="6" x2="8" y2="12" stroke="currentColor" stroke-width="1.4"/><line x1="4" y1="8" x2="12" y2="8" stroke="currentColor" stroke-width="1.4"/></svg>`,
+        tag: 'Pilar Humanista · Canon Clásico',
+        title: 'Idealización y Precisión Anatómica del Cuerpo Humano',
+        desc: 'Inspirados en la estatuaria grecorromana y en las disecciones anatómicas directas, los pintores representan el cuerpo humano desnudo o vestido con exactitud muscular, belleza idealizada y una expresión emocional contenida que culmina en la terribilità miguelangelesca.',
+        example: 'Obras modelo: Ignudi y Creación de Adán en la Bóveda de la Sixtina (Miguel Ángel).',
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><circle cx="60" cy="60" r="44" fill="none" stroke="#1E1B18" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="28" y="28" width="64" height="64" fill="none" stroke="#C84B31" stroke-width="1.5"/><circle cx="60" cy="38" r="7" fill="#1E1B18"/><line x1="60" y1="45" x2="60" y2="74" stroke="#1E1B18" stroke-width="2"/><line x1="34" y1="52" x2="86" y2="52" stroke="#1E1B18" stroke-width="2"/><line x1="60" y1="74" x2="44" y2="92" stroke="#1E1B18" stroke-width="2"/><line x1="60" y1="74" x2="76" y2="92" stroke="#1E1B18" stroke-width="2"/></svg>`
+      },
+      {
+        tab: '04. Composición Piramidal',
+        icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><polygon points="8,2 14,14 2,14" fill="#DFE4D8" stroke="currentColor" stroke-width="1.3"/></svg>`,
+        tag: 'Pilar Estructural · Orden y Serenidad',
+        title: 'Composiciones Piramidales y Dinamismo Equilibrado',
+        desc: 'Frente a la yuxtaposición narrativa del primer Renacimiento, las figuras se agrupan dentro de esquemas geométricos claros —predominantemente triángulos equiláteros o pirámides—, interconectándose mediante el diálogo de miradas y gestos de las manos.',
+        example: 'Obras modelo: Madonna del jilguero (Rafael) y La Última Cena (Cristo central).',
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><polygon points="60,16 104,98 16,98" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.5"/><circle cx="60" cy="44" r="8" fill="#C84B31" stroke="#1E1B18" stroke-width="1.2"/><circle cx="42" cy="80" r="8" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><circle cx="78" cy="80" r="8" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><line x1="60" y1="52" x2="42" y2="72" stroke="#1E1B18" stroke-width="1.2"/><line x1="60" y1="52" x2="78" y2="72" stroke="#1E1B18" stroke-width="1.2"/></svg>`
+      },
+      {
+        tab: '05. Temática Compleja',
+        icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="3" y="2" width="10" height="12" rx="5" fill="#EBD8CE" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="7" r="2" fill="#C84B31"/></svg>`,
+        tag: 'Pilar Iconográfico · Secularización Culta',
+        title: 'Diversificación Temática: Mito, Alegoría y Retrato',
+        desc: 'Aunque los ciclos bíblicos y marianos mantienen su hegemonía por el mecenazgo eclesiástico, se consolidan los temas mitológicos (las poesie), las alegorías filosóficas neoplatónicas y el retrato psicológico de corte que exalta la individualidad del sujeto.',
+        example: 'Obras modelo: El Parnaso (Rafael), Venus de Urbino (Tiziano) y Baltasar de Castiglione.',
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><rect x="22" y="20" width="76" height="80" rx="38" fill="#EBD8CE" stroke="#1E1B18" stroke-width="1.5"/><circle cx="60" cy="52" r="14" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.5"/><path d="M36 92 C36 74, 84 74, 84 92" fill="#1E1B18"/></svg>`
+      },
+      {
+        tab: '06. Marco Arquitectónico',
+        icon: `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 14 V7 A5 5 0 0 1 13 7 V14" stroke="currentColor" stroke-width="1.4"/><line x1="2" y1="14" x2="14" y2="14" stroke="#C84B31" stroke-width="1.4"/></svg>`,
+        tag: 'Pilar Escenográfico · Masa Monumental',
+        title: 'Integración de Arquitectura Clásica y Paisaje',
+        desc: 'La arquitectura deja de ser un mero ejercicio geométrico para actuar por su masa como caja de resonancia monumental de las figuras, o bien se sintetiza en un pedestal y una columna. El paisaje se integra como atmósfera poética o marco narrativo coherente.',
+        example: 'Obras modelo: Bóveda de la Capilla Sixtina (arquitectura fingida) y Las bodas de Caná.',
+        svg: `<svg viewBox="0 0 120 120" class="w-full h-full"><path d="M20 100 V50 A40 40 0 0 1 100 50 V100" fill="none" stroke="#1E1B18" stroke-width="2"/><rect x="26" y="54" width="12" height="46" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.2"/><rect x="82" y="54" width="12" height="46" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.2"/><line x1="14" y1="100" x2="106" y2="100" stroke="#1E1B18" stroke-width="2"/></svg>`
+      }
+    ];
+
+    function renderCinquecentoTabs(activeIdx = 0) {
+      const tabContainer = document.getElementById('cinquecento-tabs');
+      tabContainer.innerHTML = cinquecentoPillars.map((item, idx) => `
+        <button type="button"
+          onclick="renderCinquecentoTabs(${idx})"
+          class="pill-btn px-3.5 py-1.5 text-xs font-bold inline-flex items-center gap-1.5 ${idx === activeIdx ? 'pill-btn-active' : 'pill-btn-inactive'}">
+          ${item.icon}
+          <span>${item.tab}</span>
+        </button>
+      `).join('');
+
+      const current = cinquecentoPillars[activeIdx];
+      document.getElementById('c-tab-tag').textContent = current.tag;
+      document.getElementById('c-tab-title').textContent = current.title;
+      document.getElementById('c-tab-desc').textContent = current.desc;
+      document.getElementById('c-tab-example').textContent = current.example;
+      document.getElementById('c-tab-diagram').innerHTML = current.svg;
+    }
+    renderCinquecentoTabs(0);
+
+    /* ==========================================================================
+       3. SECCIÓN 1B: DESLIZADOR EVOLUTIVO DE ETAPAS
+       ========================================================================== */
+    const eraStages = [
+      {
+        badge: '1480 · Quattrocento Tardío',
+        space: 'Perspectiva lineal matemática estricta; acumulación de detalles anecdóticos y fondos arquitectónicos minuciosos.',
+        light: 'Predominio absoluto de la línea nítida sobre el color; iluminación diáfana y homogénea sin contrastes dramáticos.',
+        body: 'Figuras esbeltas y gráciles con actitud contenida y narración por yuxtaposición de episodios (ej. Botticelli, Ghirlandaio).'
+      },
+      {
+        badge: '1508 · Pleno Renacimiento (Cinquecento)',
+        space: 'Composición piramidal equilibrada, perspectiva aérea y arquitectura monumental simplificada para realzar al protagonista.',
+        light: 'Claroscuro envolvente y sfumato que suavizan los contornos, logrando volumen rotundo y atmósfera natural.',
+        body: 'Belleza idealizada, anatomía hercúlea y equilibrio clásico entre razón y emoción (ej. Rafael, Leonardo, Bóveda Sixtina).'
+      },
+      {
+        badge: '1540 · Manierismo (Renacimiento Tardío)',
+        space: 'Espacio irracional y ambiguo; escalas desproporcionadas, vacíos inesperados junto a zonas abigarradas y puntos de fuga múltiples.',
+        light: 'Iluminación artificial o teatral; colores fríos, ácidos y tornasolados que rompen el naturalismo.',
+        body: 'Canon alargado (cuellos y dedos estilizados), postura retorcida en línea serpentinata y tensión dramática (ej. Parmigianino, Juicio Final).'
+      }
+    ];
+
+    const eraSlider = document.getElementById('era-slider');
+    function updateEraSlider(val) {
+      const stage = eraStages[val];
+      document.getElementById('era-slider-badge').textContent = stage.badge;
+      document.getElementById('era-space').textContent = stage.space;
+      document.getElementById('era-light').textContent = stage.light;
+      document.getElementById('era-body').textContent = stage.body;
+    }
+    eraSlider.addEventListener('input', (e) => updateEraSlider(e.target.value));
+    updateEraSlider(1);
+
+    /* ==========================================================================
+       4. SECCIÓN 2B: SELECTOR DE VISTAS ROMA VS VENECIA / MAESTROS / SIXTINA
+       ========================================================================== */
+    function setSchoolView(viewName) {
+      const views = ['comparativa', 'venecianos', 'sixtina'];
+      const btns = {
+        comparativa: document.getElementById('btn-school-comp'),
+        venecianos: document.getElementById('btn-school-ven'),
+        sixtina: document.getElementById('btn-school-six')
+      };
+
+      views.forEach(v => {
+        const el = document.getElementById('view-' + v);
+        if (v === viewName) {
+          el.classList.remove('hidden');
+          btns[v].classList.remove('pill-btn-inactive');
+          btns[v].classList.add('pill-btn-active');
+        } else {
+          el.classList.add('hidden');
+          btns[v].classList.remove('pill-btn-active');
+          btns[v].classList.add('pill-btn-inactive');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       5. SECCIÓN 3A Y 3B: MANIERISMO INTERACTIVO
+       ========================================================================== */
+    const manierismoTraits = [
+      {
+        title: '01. Canon Alargado y Línea Serpentinata',
+        text: 'Se abandona el canon clásico de proporciones humanas para estilizar extremidades, cuellos y torsos. Las figuras se disponen en torsiones helicoidales ascendentes (línea serpentinata) que obligan al espectador a rodear la obra o recorrerla desde múltiples puntos de vista.',
+        examples: 'Ejemplos: La Virgen del cuello largo (Parmigianino) y El rapto de las sabinas (Giambologna).'
+      },
+      {
+        title: '02. Espacio Irracional y Escalas Incongruentes',
+        text: 'La caja espacial racional del Renacimiento se fragmenta. Conviven primeros planos congestionados de figuras con vacíos abruptos, perspectivas forzadas o arquitecturas que desafían la lógica constructiva.',
+        examples: 'Ejemplos: El descendimiento de la cruz (Pontormo) y El lavatorio (Tintoretto).'
+      },
+      {
+        title: '03. Cromatismo Ácido, Metálico e Iluminación Arbitraria',
+        text: 'Frente a la armonía cromática naturalista, se emplean gamas frías, tonos tornasolados (cambianti), contrastes estridentes y focos de luz irreales que acentúan el dramatismo y la inquietud espiritual.',
+        examples: 'Ejemplos: El Juicio Final (Miguel Ángel) y Alegoría del Triunfo de Venus (Bronzino).'
+      },
+      {
+        title: '04. Alegorías Sofisticadas y Ruptura Arquitectónica',
+        text: 'Arte intelectual concebido para cortes refinadas y entendidos, cargado de símbolos complejos. En arquitectura, Giulio Romano (Palacio del Té) y Vignola (Il Gesù, fachada de dos cuerpos con volutas) alteran el lenguaje clásico con efectos de sorpresa.',
+        examples: 'Ejemplos: Retrato de Leonor de Toledo (Bronzino) y Palacio del Té (Giulio Romano).'
+      }
+    ];
+
+    function selectManierismo(idx) {
+      const btns = document.querySelectorAll('.m-trait-btn');
+      btns.forEach((b, i) => {
+        b.classList.toggle('pill-btn-active', i === idx);
+        b.classList.toggle('pill-btn-inactive', i !== idx);
+      });
+      const item = manierismoTraits[idx];
+      document.getElementById('manierismo-detail').innerHTML = `
+        <h5 class="font-extrabold text-base text-[#1E1B18]">${item.title}</h5>
+        <p class="text-xs sm:text-sm leading-relaxed">${item.text}</p>
+        <span class="inline-block px-3 py-1 text-xs font-semibold bg-[#FCF9F2] border border-[#1E1B18] rounded-full">${item.examples}</span>
+      `;
+    }
+    selectManierismo(0);
+
+    function toggleArch(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('hidden');
+    }
+
+    /* ==========================================================================
+       6. SECCIÓN 4A Y 4B: TABLA FLAMENCA Y CONTRASTADOR DE MUSEO
+       ========================================================================== */
+    const flemishMasters = [
+      {
+        name: 'Robert Campin (Maestro de Flémalle)',
+        dates: '1378 – 1444',
+        era: 'xv',
+        eraLabel: 'Primitivos s. XV',
+        work: 'Tríptico de Mérode',
+        trait: 'Iniciador del realismo burgués doméstico y del simbolismo oculto en objetos cotidianos.',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="3" y="6" width="7" height="24" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.2"/><rect x="12" y="4" width="12" height="28" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><rect x="26" y="6" width="7" height="24" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.2"/><circle cx="18" cy="18" r="3" fill="#C84B31"/></svg>`
+      },
+      {
+        name: 'Jan van Eyck',
+        dates: '1390 – 1441',
+        era: 'xv',
+        eraLabel: 'Primitivos s. XV',
+        work: 'Matrimonio Arnolfini (1434) · Políptico de Gante',
+        trait: 'Perfeccionamiento de veladuras al óleo, brillo de joya, espejo convexo y conciencia de autoría (firma sus obras).',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="13" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.3"/><circle cx="18" cy="18" r="7" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.2"/><circle cx="18" cy="18" r="2.5" fill="#C84B31"/></svg>`
+      },
+      {
+        name: 'Rogier van der Weyden',
+        dates: '1399 – 1464',
+        era: 'xv',
+        eraLabel: 'Primitivos s. XV',
+        work: 'El Descendimiento (Museo del Prado, h. 1436)',
+        trait: 'Intensidad dramática y patetismo contenido; figuras escultóricas comprimidas en un espacio dorado poco profundo.',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="6" width="28" height="24" fill="#EBD8CE" stroke="#1E1B18" stroke-width="1.2"/><path d="M8 22 C13 13, 23 13, 28 22" stroke="#C84B31" stroke-width="2.2" fill="none"/></svg>`
+      },
+      {
+        name: 'Hans Memling',
+        dates: 'c. 1435 – 1494',
+        era: 'xv',
+        eraLabel: 'Primitivos s. XV',
+        work: 'Escenas de la Pasión · Retratos en Brujas',
+        trait: 'Serenidad lírica, equilibrio compositivo y gran influencia en el retrato de tres cuartos europeo.',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="4" width="24" height="28" rx="4" fill="#FCF9F2" stroke="#1E1B18" stroke-width="1.2"/><circle cx="19" cy="14" r="5" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.2"/><path d="M11 29 C11 22, 26 22, 26 29" fill="#C84B31" stroke="#1E1B18" stroke-width="1.1"/></svg>`
+      },
+      {
+        name: 'Jheronimus Bosch (El Bosco)',
+        dates: '1450 – 1516',
+        era: 'xv',
+        eraLabel: 'Primitivos s. XV',
+        work: 'El jardín de las delicias · El carro de heno',
+        trait: 'Imaginario fantástico, moralizante y satírico con pincelada ágil; muy coleccionado por Felipe II.',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="19" r="11" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.3"/><path d="M7 19 H29" stroke="#1E1B18" stroke-width="1.2"/><circle cx="18" cy="14" r="3.5" fill="#C84B31"/></svg>`
+      },
+      {
+        name: 'Joachim Patinir',
+        dates: '1480 – 1524',
+        era: 'xvi',
+        eraLabel: 'Siglo XVI',
+        work: 'El paso de la laguna Estigia (1524)',
+        trait: 'Creador del paisaje panorámico autónomo con perspectiva cromática en tres planos (pardo, verde, azul).',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="5" width="28" height="26" fill="#DFE4D8" stroke="#1E1B18" stroke-width="1.2"/><path d="M4 17 Q18 11 32 17 V31 H4 Z" fill="#EFE6D5" stroke="#1E1B18" stroke-width="1.1"/><path d="M4 24 Q18 20 32 24 V31 H4 Z" fill="#C84B31" fill-opacity="0.6" stroke="#1E1B18" stroke-width="1.1"/></svg>`
+      },
+      {
+        name: 'Pieter Bruegel el Viejo',
+        dates: 'c. 1525 – 1569',
+        era: 'xvi',
+        eraLabel: 'Siglo XVI',
+        work: 'La torre de Babel (1563) · Cazadores en la nieve · Boda campesina',
+        trait: 'Naturalismo monumental de la vida campesina, proverbios flamencos y síntesis crítica sin idealización italianizante.',
+        svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="10,30 15,8 21,8 26,30" fill="#EBD8CE" stroke="#1E1B18" stroke-width="1.2"/><line x1="12" y1="22" x2="24" y2="20" stroke="#C84B31" stroke-width="1.4"/><line x1="13" y1="15" x2="23" y2="13" stroke="#C84B31" stroke-width="1.4"/></svg>`
+      }
+    ];
+
+    function filterFlemish(filter) {
+      const tbody = document.getElementById('flemish-table-body');
+      const filtered = filter === 'all' ? flemishMasters : flemishMasters.filter(m => m.era === filter);
+
+      tbody.innerHTML = filtered.map(m => `
+        <tr class="hover:bg-[#EFE6D5] transition">
+          <td class="p-3 border border-[#1E1B18] font-bold">
+            <div class="flex items-center gap-2.5">
+              <div class="shrink-0">${m.svg}</div>
+              <div>
+                <span>${m.name}</span>
+                <span class="block text-[11px] font-normal text-[#4A443C]">(${m.dates})</span>
+              </div>
+            </div>
+          </td>
+          <td class="p-3 border border-[#1E1B18]"><span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full border border-[#1E1B18] ${m.era === 'xv' ? 'bg-[#DFE4D8]' : 'bg-[#EBD8CE]'}">${m.eraLabel}</span></td>
+          <td class="p-3 border border-[#1E1B18] font-semibold">${m.work}</td>
+          <td class="p-3 border border-[#1E1B18]">${m.trait}</td>
+        </tr>
+      `).join('');
+
+      document.querySelectorAll('.f-filter-btn').forEach((btn, idx) => {
+        const match = (filter === 'all' && idx === 0) || (filter === 'xv' && idx === 1) || (filter === 'xvi' && idx === 2);
+        btn.classList.toggle('pill-btn-active', match);
+        btn.classList.toggle('pill-btn-inactive', !match);
+      });
+    }
+    filterFlemish('all');
+
+    function toggleMuseumFocus(mode) {
+      const panel = document.getElementById('museum-focus-panel');
+      const btnF = document.getElementById('btn-mus-flandes');
+      const btnI = document.getElementById('btn-mus-italia');
+
+      if (mode === 'flandes') {
+        btnF.classList.add('pill-btn-active'); btnF.classList.remove('pill-btn-inactive');
+        btnI.classList.remove('pill-btn-active'); btnI.classList.add('pill-btn-inactive');
+        panel.innerHTML = `
+          <div class="md:col-span-8 space-y-2">
+            <span class="micro-label text-[#C84B31]">Protocolo de Lectura Visual · Escuela Flamenca</span>
+            <h5 class="text-lg font-extrabold">Inspección Microscópica y Simbolismo Oculto</h5>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Exige acercarse a pocos centímetros de la tabla. La técnica mixta (base al temple para el dibujo y <strong>veladuras translúcidas al óleo</strong> sobre preparación blanca) refracta la luz como una gema. Cada objeto cotidiano (un perro, unos zuecos, un espejo convexo o un lirio) opera como metáfora teológica o moral en un interior burgués detallado.
+            </p>
+          </div>
+          <div class="md:col-span-4 flat-secondary-sage p-4 diag-box-sm-a text-xs space-y-1">
+            <strong>Indicadores rápidos:</strong>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Soporte: Tabla de roble.</li>
+              <li>Texturas táctiles (pieles, metales, brocados).</li>
+              <li>Ventana abierta a un paisaje minucioso.</li>
+            </ul>
+          </div>
+        `;
+      } else {
+        btnI.classList.add('pill-btn-active'); btnI.classList.remove('pill-btn-inactive');
+        btnF.classList.remove('pill-btn-active'); btnF.classList.add('pill-btn-inactive');
+        panel.innerHTML = `
+          <div class="md:col-span-8 space-y-2">
+            <span class="micro-label text-[#C84B31]">Protocolo de Lectura Visual · Renacimiento Italiano</span>
+            <h5 class="text-lg font-extrabold">Contemplación Distanciada y Orden Geométrico</h5>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              Exige alejarse para abarcar la arquitectura espacial unitaria. La composición se subordina a la <strong>perspectiva lineal matemática</strong>, la simetría piramidal y las proporciones anatómicas clásicas. Se depura lo anecdótico para otorgar peso escultórico y dignidad humanista a la figura central.
+            </p>
+          </div>
+          <div class="md:col-span-4 flat-secondary-terra p-4 diag-box-sm-b text-xs space-y-1">
+            <strong>Indicadores rápidos:</strong>
+            <ul class="list-disc pl-4 space-y-1">
+              <li>Soporte: Fresco mural, tabla o lienzo (Venecia).</li>
+              <li>Anatomía idealizada y escorzos.</li>
+              <li>Claridad estructural y unidad de acción.</li>
+            </ul>
+          </div>
+        `;
+      }
+    }
+    toggleMuseumFocus('flandes');
+
+    /* ==========================================================================
+       7. SECCIÓN 5: CUESTIONARIO HORIZONTAL DE 5 PREGUNTAS (DISTRACTORES PARCIALES)
+       ========================================================================== */
+    const quizQuestions = [
+      {
+        q: '1. ¿Qué diferencia fundamental separa la Bóveda de la Capilla Sixtina (1508–1512) del Juicio Final (1536–1541), ambos pintados por Miguel Ángel?',
+        options: [
+          {
+            text: 'Mientras la Bóveda emplea pintura al fresco con un esquema arquitectónico fingido que ordena escenas del Génesis en equilibrio clásico, el Juicio Final se ejecuta al óleo sobre muro con una composición única y tensa.',
+            correct: false,
+            feedback: 'Parcialmente correcto: aciertas plenamente en la estructura compartimentada clásica de la Bóveda frente a la composición única y dramática del Juicio Final, pero ambos conjuntos murales están ejecutados al fresco (no al óleo).'
+          },
+          {
+            text: 'La Bóveda compartimenta el espacio mediante arquitectura simulada bajo los ideales de serenidad y armonía del Pleno Renacimiento, mientras que el Juicio Final suprime los marcos arquitectónicos en una visión abigarrada y pesimista propia del Manierismo.',
+            correct: true,
+            feedback: '¡Correcto! Entre 1508–1512 (pontificado de Julio II) y 1536–1541 (pontificado de Pablo III, tras la Reforma y el Saco de Roma), Miguel Ángel transita del equilibrio clásico compartimentado al dramatismo unitario y la terribilità manierista.'
+          },
+          {
+            text: 'Ambos murales pertenecen estilísticamente al Manierismo romano por su anatomía hercúlea y escorzos, diferenciándose únicamente en que la Bóveda fue encargada por Pablo III y el Juicio Final por Julio II.',
+            correct: false,
+            feedback: 'Parcialmente correcto: efectivamente ambos comparten anatomías musculosas y escorzos audaces, pero los comitentes están invertidos (Julio II encargó la Bóveda y Pablo III el Juicio Final) y la Bóveda pertenece al Pleno Renacimiento.'
+          }
+        ]
+      },
+      {
+        q: '2. Respecto a la polaridad técnica y estética entre la Escuela Florentino-Romana y la Escuela Veneciana en el siglo XVI, ¿qué afirmación es historiográficamente precisa?',
+        options: [
+          {
+            text: 'En Venecia predomina el colorito sobre el disegno, empleando el óleo sobre lienzo con pincelada cada vez más suelta y tonos cálidos que funden la forma con la atmósfera lumínica.',
+            correct: true,
+            feedback: '¡Correcto! Frente a la primacía intelectual del dibujo y el contorno definido de Florencia y Roma, maestros como Giorgione y Tiziano construyen el volumen directamente mediante el color, la luz y el óleo sobre lienzo.'
+          },
+          {
+            text: 'Tanto Roma como Venecia priorizan el dibujo preparatorio riguroso como base estructural, aunque Venecia sustituye el fresco por la tabla al temple para representar banquetes palaciegos y paisajes poéticos.',
+            correct: false,
+            feedback: 'Parcialmente correcto: es cierto que Venecia destacó en paisajes poéticos (Giorgione) y banquetes lujosos (Veronés), pero su rasgo definitorio fue subordinar el dibujo al color y generalizar el óleo sobre lienzo (no la tabla al temple).'
+          },
+          {
+            text: 'La Escuela Veneciana rechaza cualquier influencia clásica o arquitectónica para centrarse exclusivamente en el paisaje atmosférico y el retrato íntimo, abandonando los grandes encargos religiosos y mitológicos.',
+            correct: false,
+            feedback: 'Parcialmente correcto: el paisaje y el retrato fueron esenciales en Venecia, pero artistas como Veronés o Tiziano integraron grandiosas arquitecturas clásicas y produjeron obras maestras religiosas (La Asunción) y mitológicas (las poesie).'
+          }
+        ]
+      },
+      {
+        q: '3. ¿Cuál es el aporte técnico esencial de los Primitivos Flamencos del siglo XV en relación con la pintura al óleo y la representación de la realidad?',
+        options: [
+          {
+            text: 'Inventaron químicamente el aglutinante al óleo en Brujas, lo que les permitió aplicar empastes opacos y gruesos para capturar la anatomía idealizada de la Antigüedad clásica.',
+            correct: false,
+            feedback: 'Parcialmente correcto: Brujas fue uno de sus grandes centros, pero los flamencos no inventaron el óleo ni buscaban la anatomía idealizada clásica ni empastes opacos, sino veladuras translúcidas y realismo empírico.'
+          },
+          {
+            text: 'Sistematizaron una técnica mixta con veladuras finas y translúcidas de óleo sobre una base clara al temple, logrando una refracción lumínica de joya y un detallismo microscópico cargado de simbolismo cotidiano.',
+            correct: true,
+            feedback: '¡Correcto! Van Eyck y sus contemporáneos perfeccionaron la superposición de veladuras transparentes sobre preparación blanca, permitiendo que la luz atraviese el pigmento y se refleje con precisión táctil y simbólica.'
+          },
+          {
+            text: 'Aplicaron sistemáticamente las veladuras al óleo sobre lienzo de gran formato para desarrollar la perspectiva lineal matemática y la teoría humanista del artista como genio intelectual.',
+            correct: false,
+            feedback: 'Parcialmente correcto: dominaron las veladuras al óleo y alcanzaron una perspectiva empírica notable, pero trabajaron sobre tabla (no lienzo) y mantuvieron una concepción artesanal gremial sin tratados teóricos ni perspectiva matemática italiana.'
+          }
+        ]
+      },
+      {
+        q: '4. En el análisis del Manierismo italiano (c. 1520–1600), ¿cómo se articula la relación entre el legado clásico y las nuevas soluciones formales?',
+        options: [
+          {
+            text: 'Los artistas ignoran por completo los modelos de Rafael y Miguel Ángel, adoptando proporciones alargadas, colores ácidos y composiciones piramidales simétricas para expresar el optimismo tras el Saco de Roma.',
+            correct: false,
+            feedback: 'Parcialmente correcto: efectivamente utilizan proporciones alargadas y colores ácidos, pero no ignoran a Rafael y Miguel Ángel (pintan precisamente "a su manera"), ni buscan simetría piramidal ni reflejan optimismo tras el Saco de Roma de 1527.'
+          },
+          {
+            text: 'Partiendo del virtuosismo de los maestros del Alto Renacimiento, subvierten su equilibrio mediante la línea serpentinata, escalas espaciales incongruentes, luces arbitrarias y un refinado artificio intelectual.',
+            correct: true,
+            feedback: '¡Correcto! El término deriva de pintar "a la maniera" de los grandes maestros, pero rompiendo la norma clásica mediante la torsión serpentinata, el espacio irracional y el hermetismo cortesano (Parmigianino, Pontormo, Bronzino).'
+          },
+          {
+            text: 'El Manierismo supone una ruptura homogénea en todas las artes, haciendo desaparecer por completo el clasicismo arquitectónico vitruviano hasta la llegada del Barroco en el siglo XVII.',
+            correct: false,
+            feedback: 'Parcialmente correcto: aunque en arquitectura hubo licencias anticlásicas (Giulio Romano, Biblioteca Laurenciana), en el Véneto Andrea Palladio mantuvo un clasicismo riguroso basado en Vitruvio (Villa Rotonda).'
+          }
+        ]
+      },
+      {
+        q: '5. Si comparamos a Leonardo da Vinci con los maestros del Quattrocento florentino, ¿qué innovación transforma decisivamente la percepción del volumen y del entorno?',
+        options: [
+          {
+            text: 'Sustituye la perspectiva geométrica lineal por el uso exclusivo de fondos dorados medievales, destacando las figuras mediante contornos incisivos y poses dramáticas.',
+            correct: false,
+            feedback: 'Parcialmente correcto: Leonardo supera la rigidez de la perspectiva lineal quattrocentista, pero lejos de volver a fondos dorados o contornos incisivos, elimina los perfiles marcados mediante gradaciones atmosféricas.'
+          },
+          {
+            text: 'Introduce el sfumato para difuminar los perfiles en penumbra y la perspectiva aérea para graduar cromáticamente el paisaje, logrando un modelado blando y profundidad atmosférica sin líneas rígidas.',
+            correct: true,
+            feedback: '¡Correcto! Con el sfumato y la perspectiva aérea (fondos azulados neblinosos), Leonardo disuelve el dibujo lineal cortante del siglo XV y dota a sus composiciones piramidales de volumen orgánico y ambigüedad psicológica.'
+          },
+          {
+            text: 'Perfecciona el sfumato y la composición piramidal principalmente a través de grandes ciclos al fresco en el Vaticano, priorizando la musculatura titánica sobre la expresión psicológica.',
+            correct: false,
+            feedback: 'Parcialmente correcto: Leonardo es el creador del sfumato y maestro de la composición piramidal, pero no pintó los frescos del Vaticano (Rafael y Miguel Ángel) ni buscó musculaturas titánicas, sino la sutileza anímica.'
+          }
+        ]
+      }
+    ];
+
+    let currentSlide = 0;
+    const userAnswers = new Array(quizQuestions.length).fill(null);
+
+    function initQuiz() {
+      const track = document.getElementById('quiz-track');
+      const dots = document.getElementById('quiz-dots');
+
+      track.innerHTML = quizQuestions.map((item, qIdx) => `
+        <div class="quiz-slide p-5 sm:p-7 space-y-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="micro-label text-[#C84B31]">Cuestión ${qIdx + 1} de ${quizQuestions.length}</span>
+            <span id="q-status-${qIdx}" class="text-xs font-bold px-3 py-0.5 rounded-full bg-[#EFE6D5] border border-[#1E1B18]">Sin responder</span>
+          </div>
+
+          <h4 class="text-base sm:text-lg font-extrabold leading-snug text-[#1E1B18]">${item.q}</h4>
+
+          <div class="space-y-3" id="q-options-${qIdx}">
+            ${item.options.map((opt, oIdx) => `
+              <button type="button"
+                onclick="selectQuizOption(${qIdx}, ${oIdx})"
+                id="opt-btn-${qIdx}-${oIdx}"
+                class="w-full text-left p-4 bg-[#FAF5EB] hover:bg-[#EFE6D5] border border-[#1E1B18] diag-box-sm-a transition flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full border border-[#1E1B18] bg-[#FCF9F2] flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">
+                  ${String.fromCharCode(65 + oIdx)}
+                </span>
+                <span class="text-xs sm:text-sm leading-relaxed">${opt.text}</span>
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Caja de retroalimentación individualizada -->
+          <div id="q-feedback-${qIdx}" class="hidden p-4 border border-[#1E1B18] diag-box-sm-b text-xs sm:text-sm leading-relaxed"></div>
+        </div>
+      `).join('');
+
+      dots.innerHTML = quizQuestions.map((_, idx) => `
+        <button type="button"
+          onclick="goToQuizSlide(${idx})"
+          id="quiz-dot-${idx}"
+          aria-label="Ir a pregunta ${idx + 1}"
+          class="w-3 h-3 rounded-full border border-[#1E1B18] transition ${idx === 0 ? 'bg-[#C84B31] scale-110' : 'bg-[#FCF9F2]'}">
+        </button>
+      `).join('');
+
+      updateQuizUI();
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      const question = quizQuestions[qIdx];
+      const chosen = question.options[oIdx];
+
+      // Estilizar opciones
+      question.options.forEach((opt, idx) => {
+        const btn = document.getElementById(`opt-btn-${qIdx}-${idx}`);
+        btn.classList.remove('bg-[#FAF5EB]', 'bg-[#DFE4D8]', 'bg-[#EBD8CE]', 'ring-2', 'ring-[#1E1B18]');
+
+        if (idx === oIdx) {
+          btn.classList.add(opt.correct ? 'bg-[#DFE4D8]' : 'bg-[#EBD8CE]', 'ring-2', 'ring-[#1E1B18]');
+        } else {
+          btn.classList.add('bg-[#FAF5EB]');
+        }
+      });
+
+      // Mostrar retroalimentación independiente de la opción elegida
+      const fbEl = document.getElementById(`q-feedback-${qIdx}`);
+      fbEl.classList.remove('hidden', 'bg-[#DFE4D8]', 'bg-[#EBD8CE]');
+      fbEl.classList.add(chosen.correct ? 'bg-[#DFE4D8]' : 'bg-[#EBD8CE]');
+      fbEl.innerHTML = `
+        <strong class="block uppercase tracking-wider text-[11px] mb-1 ${chosen.correct ? 'text-[#1E1B18]' : 'text-[#C84B31]'}">
+          ${chosen.correct ? '✓ Análisis Correcto' : '✕ Distractor Parcialmente Válido — Revisa el matiz'}
+        </strong>
+        <span>${chosen.feedback}</span>
+      `;
+
+      // Actualizar etiqueta de estado de la pregunta
+      const statusEl = document.getElementById(`q-status-${qIdx}`);
+      statusEl.textContent = chosen.correct ? 'Correcta (+1)' : 'Revisada';
+      statusEl.className = `text-xs font-bold px-3 py-0.5 rounded-full border border-[#1E1B18] ${chosen.correct ? 'bg-[#DFE4D8]' : 'bg-[#EBD8CE]'}`;
+
+      updateScore();
+    }
+
+    function updateScore() {
+      let score = 0;
+      let answeredCount = 0;
+      userAnswers.forEach((ans, qIdx) => {
+        if (ans !== null) {
+          answeredCount++;
+          if (quizQuestions[qIdx].options[ans].correct) score++;
+        }
+      });
+
+      document.getElementById('quiz-score-display').textContent = `${score} / ${quizQuestions.length}`;
+
+      if (answeredCount === quizQuestions.length) {
+        const banner = document.getElementById('quiz-final-banner');
+        banner.classList.remove('hidden');
+        document.getElementById('quiz-final-title').textContent = `Resultado Final: ${score} de ${quizQuestions.length} aciertos`;
+        document.getElementById('quiz-final-msg').textContent =
+          score === 5
+            ? 'Dominio sobresaliente de las distinciones técnicas e historiográficas entre el Cinquecento, el Manierismo y la Escuela Flamenca.'
+            : score >= 3
+              ? 'Buen dominio conceptual. Revisa las retroalimentaciones de los distractores parciales para afinar las precisiones técnicas.'
+              : 'Te recomendamos repasar los módulos comparativos de técnicas (fresco vs. óleo, disegno vs. colorito) y volver a intentarlo.';
+      }
+    }
+
+    function moveQuiz(delta) {
+      const next = currentSlide + delta;
+      if (next >= 0 && next < quizQuestions.length) {
+        currentSlide = next;
+        updateQuizUI();
+      }
+    }
+
+    function goToQuizSlide(idx) {
+      currentSlide = idx;
+      updateQuizUI();
+    }
+
+    function updateQuizUI() {
+      const track = document.getElementById('quiz-track');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      document.getElementById('quiz-prev-btn').disabled = currentSlide === 0;
+      const nextBtn = document.getElementById('quiz-next-btn');
+      const nextText = document.getElementById('quiz-next-text');
+
+      if (currentSlide === quizQuestions.length - 1) {
+        nextBtn.disabled = true;
+        nextBtn.classList.add('opacity-40', 'cursor-not-allowed');
+        nextText.textContent = 'Última Pregunta';
+      } else {
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        nextText.textContent = 'Siguiente Pregunta';
+      }
+
+      const pct = Math.round(((currentSlide + 1) / quizQuestions.length) * 100);
+      document.getElementById('quiz-progress-fill').style.width = pct + '%';
+      document.getElementById('quiz-step-label').textContent = `${currentSlide + 1}/${quizQuestions.length}`;
+
+      quizQuestions.forEach((_, idx) => {
+        const dot = document.getElementById(`quiz-dot-${idx}`);
+        if (idx === currentSlide) {
+          dot.className = 'w-3.5 h-3.5 rounded-full border border-[#1E1B18] bg-[#C84B31] transition';
+        } else if (userAnswers[idx] !== null) {
+          dot.className = 'w-3 h-3 rounded-full border border-[#1E1B18] bg-[#1E1B18] transition';
+        } else {
+          dot.className = 'w-3 h-3 rounded-full border border-[#1E1B18] bg-[#FCF9F2] transition';
+        }
+      });
+    }
+
+    function resetQuiz() {
+      userAnswers.fill(null);
+      currentSlide = 0;
+      document.getElementById('quiz-final-banner').classList.add('hidden');
+      document.getElementById('quiz-score-display').textContent = `0 / ${quizQuestions.length}`;
+      initQuiz();
+    }
+
+    // Inicializar evaluación
+    initQuiz();
+  </script>
+</body>
+</html>

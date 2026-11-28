@@ -1,0 +1,6 @@
+{
+  "name": "Historia del Arte · Cinquecento, Manierismo y Flandes",
+  "description": "Compendio universitario interactivo y galería museo 3D sobre el Renacimiento Pleno, la Escuela Veneciana, el Manierismo y la Pintura Flamenca.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
